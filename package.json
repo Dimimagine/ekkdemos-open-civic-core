@@ -1,0 +1,26 @@
+{
+  "name": "ekkdemos-open-civic-core",
+  "version": "0.1.0",
+  "description": "Sovereign open-source infrastructure for civic deliberation: non-censoring deliberation guard, multi-lens SpeakIt agora, and epistemic equaliser.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  }
+}

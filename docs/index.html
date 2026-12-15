@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>EKKDEMOS Open Civic Core: Sovereign Civic Deliberation Infrastructure</title>
+  <meta name="description" content="Open-source civic deliberation architecture, resilience primitives, multi-lens epistemic balancing, and 3D spatial evidence prototypes extracted from EKKDEMOS.AI.">
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0c1017;
+      --surface: #131924;
+      --surface-alt: #1a2230;
+      --ink: #edf1f7;
+      --ink-muted: #b8c2d3;
+      --accent: #e0af4b;
+      --accent-ink: #0c1017;
+      --border: rgba(237, 241, 247, 0.16);
+      --focus: #ffd166;
+      --code-bg: #090c12;
+      --radius: 12px;
+      --max-w: 1120px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      scrollbar-color: #46536b #0c1017;
+    }
+
+    @supports (color: light-dark(black, white)) {
+      :root {
+        --bg: light-dark(#f6f4ef, #0c1017);
+        --surface: light-dark(#ffffff, #131924);
+        --surface-alt: light-dark(#eae6dc, #1a2230);
+        --ink: light-dark(#141821, #edf1f7);
+        --ink-muted: light-dark(#454e5e, #b8c2d3);
+        --accent: light-dark(#825200, #e0af4b);
+        --accent-ink: light-dark(#ffffff, #0c1017);
+        --border: light-dark(rgba(20, 24, 33, 0.16), rgba(237, 241, 247, 0.16));
+        --focus: light-dark(#005fcc, #ffd166);
+        --code-bg: light-dark(#efeae0, #090c12);
+        scrollbar-color: light-dark(#9ba3b0, #46536b) light-dark(#f6f4ef, #0c1017);
+      }
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --surface-alt: #eae6dc;
+        --ink: #141821;
+        --ink-muted: #454e5e;
+        --accent: #825200;
+        --accent-ink: #ffffff;
+        --border: rgba(20, 24, 33, 0.16);
+        --focus: #005fcc;
+        --code-bg: #efeae0;
+      }
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 5px;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      opacity: 0.9;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      min-height: 44px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.85rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    main {
+      padding-block: 2.5rem 4rem;
+    }
+
+    section + section {
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    .lead {
+      margin: 0 0 1.4rem;
+      color: var(--ink-muted);
+      font-size: 1.06rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .hero-frame {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hero-frame figcaption {
+      padding: 0.8rem 1rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .stat-value {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 0.25rem;
+    }
+
+    .stat-label {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .card code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .media-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .media-figure video,
+    .media-figure img {
+      width: 100%;
+      background: #000000;
+    }
+
+    .media-figure figcaption {
+      padding: 0.95rem 1.1rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .media-figure figcaption strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .still-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding-block: 2rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main-content" class="brand">EKKDEMOS Open Civic Core</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#visual-evidence">3D &amp; Video Evidence</a></li>
+          <li><a href="#research-roadmap">Research &amp; Roadmap</a></li>
+          <li><a href="demos/k17-corridor.html">Interactive 3D Demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">MIT-Licensed Sovereign Civic Software · Extracted from Live Public Assemblies</p>
+        <h1>From Theatrical Pilot to Sovereign Dossier-to-Assembly Infrastructure</h1>
+        <p class="lead">
+          EKKDEMOS Open Civic Core publishes the working TypeScript resilience primitives,
+          four-lens forum and epistemic balancing contracts, and deterministic 3D WebGL 2
+          spatial evidence prototypes built for public deliberation in Greece and tested live in
+          Thessaloniki municipal venues in November 2026.
+        </p>
+        <div class="cta-row">
+          <a href="demos/k17-corridor.html" class="btn btn-primary">Launch Interactive 3D WebGL 2 Demo</a>
+          <a href="https://github.com/Dimimagine/ekkdemos-open-civic-core" class="btn btn-secondary">View Source on GitHub</a>
+        </div>
+        <p class="lead" style="margin-bottom: 0; font-size: 0.94rem;">
+          Public live deployment: <a href="https://ekkdemos.deuskouros.org/?lang=en">ekkdemos.deuskouros.org</a>
+          · Theoretical essays: <a href="https://commonintelligence.substack.com/">Common Intelligence</a>
+        </p>
+      </div>
+
+      <figure class="hero-frame">
+        <img
+          src="media/k17-preview.jpg"
+          alt="Corridor K17 parametric 3D elevation corridor view with sightline planes and viaduct alignment markers"
+          width="1920"
+          height="1080"
+        >
+        <figcaption>
+          Parametric WebGL 2 spatial evidence model (Corridor K17) inspecting elevation transitions,
+          urban cutaways, and inspectable institutional sightlines in real time inside a standard browser.
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="stats-strip" aria-label="Measured deployment and verification evidence">
+      <article class="stat-card">
+        <p class="stat-value">150 / 285</p>
+        <p class="stat-label">Online pre-bookings ahead of the 26 November 2026 Sykies Municipal Theatre premiere</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-value">21 &amp; 26 Nov 2026</p>
+        <p class="stat-label">Two public municipal assemblies recording 86 and 130 total citizen votes across three dilemmas</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-value">300 users · 210.1 ms</p>
+        <p class="stat-label">Verified VPS load test p95 latency across 200 forum flood posts with zero failed votes</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-value">MIT Open Core</p>
+        <p class="stat-label">Zero proprietary scenario spoilers, zero telemetry leaks, and Node.js built-in SQLite storage</p>
+      </article>
+    </div>
+
+    <section id="architecture">
+      <h2>Architecture Principles for Non-Captured Public AI</h2>
+      <p class="lead">
+        Civic technology fails when communities cannot inspect what automated preparation leaves out
+        or when citizens must surrender sensitive local records to opaque proprietary platforms.
+        The next architecture extends the 2026 stage runtime into five open components.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Pre-Assembly Chair Verification</h3>
+          <p>
+            Before an assembly opens, an institutional chair inspects, disputes, annotates, and
+            re-orders AI-prepared dossiers, sources, and parametric visual models through a
+            human-in-the-loop verification stage.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Sovereign Open-Weight Models</h3>
+          <p>
+            Institutions run European or local open-weight models adapted via community QLoRA
+            cycles, paired with ephemeral, non-retentive citizen deliberation memory and explicit
+            migration and distillation contracts.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Blind-Spot &amp; Accessibility Fallback</h3>
+          <p>
+            Post-vote computation compares automated synthesis against live human judgements to
+            preserve minority objections, backed by printed QR cards, plain-HTML views, and chair
+            proxy logging for offline accessibility.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="packages">
+      <h2>Open TypeScript Core Modules</h2>
+      <p class="lead">
+        All three modules below run directly on Node.js with strict TypeScript contracts and
+        automated unit tests under <code>test/</code>.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3><code>deliberation-guard</code></h3>
+          <p>
+            Deterministic input hardening, flood deduplication, bounded circular histories, and
+            immutable assembly-decision registries designed for crowded live halls and hostile network
+            conditions.
+          </p>
+          <p>
+            <a href="https://github.com/Dimimagine/ekkdemos-open-civic-core/tree/main/packages/deliberation-guard"><code>packages/deliberation-guard/</code></a>
+          </p>
+        </article>
+        <article class="card">
+          <h3><code>epistemic-equalizer</code></h3>
+          <p>
+            Structural role prompts and governance invariants balancing analytical trade-offs, human
+            empathy, blind-spot detection, and minority objection surfacing without steering citizen
+            votes.
+          </p>
+          <p>
+            <a href="https://github.com/Dimimagine/ekkdemos-open-civic-core/tree/main/packages/epistemic-equalizer"><code>packages/epistemic-equalizer/</code></a>
+          </p>
+        </article>
+        <article class="card">
+          <h3><code>speakit-agora</code></h3>
+          <p>
+            Four-lens civic forum backed by Node&rsquo;s built-in <code>node:sqlite</code> engine, pairing
+            structured multi-lens submissions, non-manipulative agreement reactions, and accessible
+            React components.
+          </p>
+          <p>
+            <a href="https://github.com/Dimimagine/ekkdemos-open-civic-core/tree/main/packages/speakit-agora"><code>packages/speakit-agora/</code></a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="visual-evidence">
+      <h2>Interactive 3D &amp; Video Evidence</h2>
+      <p class="lead">
+        High-bandwidth showcase reels load lazily below the fold so the page stays fast on mobile
+        and municipal connections. You can launch the live interactive WebGL 2 scene directly in
+        your browser or inspect the recorded demonstration reels below.
+      </p>
+
+      <div class="media-grid">
+        <figure class="media-figure">
+          <video
+            controls
+            playsinline
+            preload="none"
+            loading="lazy"
+            width="1280"
+            height="720"
+            poster="media/k17-impact.jpg"
+            data-fallback-preload="metadata"
+          >
+            <source src="media/k17-corridor-cinema.mp4" type="video/mp4">
+            Your browser does not support HTML5 video playback.
+          </video>
+          <figcaption>
+            <strong>Corridor K17 Spatial Simulation Reel (45 s)</strong>
+            Real-time WebGL 2 walkthrough demonstrating elevation geometry, sightline overlays, and
+            procedural acoustic synthesis with zero pre-rendered video dependency.
+          </figcaption>
+        </figure>
+
+        <figure class="media-figure">
+          <video
+            controls
+            playsinline
+            preload="none"
+            loading="lazy"
+            width="1280"
+            height="720"
+            poster="media/citizen-zero-v3.jpg"
+            data-fallback-preload="metadata"
+          >
+            <source src="media/citizen-zero-registry-reel.mp4" type="video/mp4">
+            Your browser does not support HTML5 video playback.
+          </video>
+          <figcaption>
+            <strong>Civic Infrastructure Ledger Walkthrough (1 min 44 s)</strong>
+            Parametric civic asset inspection showing how institutional committees review evidence,
+            elevation conflicts, and infrastructure trade-offs in shared space.
+          </figcaption>
+        </figure>
+
+        <figure class="media-figure">
+          <video
+            controls
+            playsinline
+            preload="none"
+            loading="lazy"
+            width="1280"
+            height="720"
+            poster="media/ekkdemos-avatars-triptych.jpg"
+            data-fallback-preload="metadata"
+          >
+            <source src="media/ekkdemos-avatars-reel.mp4" type="video/mp4">
+            Your browser does not support HTML5 video playback.
+          </video>
+          <figcaption>
+            <strong>Assembly Epistemic Companion Archetypes (20 s)</strong>
+            Visual study contrasting specialised analytical, legal, and civic-lens personas used to
+            make asymmetric technical evidence legible to non-expert citizens.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="still-grid">
+        <figure class="media-figure">
+          <img
+            src="media/k17-impact.jpg"
+            alt="Cross-sectional parametric view of urban overpass geometry and pedestrian sightlines"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          >
+          <figcaption>
+            <strong>Structural Cutaway Mode</strong>
+            Cross-section inspection for infrastructure and urban-planning dossiers.
+          </figcaption>
+        </figure>
+
+        <figure class="media-figure">
+          <img
+            src="media/citizen-zero-v3.jpg"
+            alt="Civic registry interface displaying annotated infrastructure geometry and public review panels"
+            width="1924"
+            height="1084"
+            loading="lazy"
+          >
+          <figcaption>
+            <strong>Inspectable Public Registry</strong>
+            Linking civic evidence panels directly to verifiable spatial parameters.
+          </figcaption>
+        </figure>
+
+        <figure class="media-figure">
+          <img
+            src="media/ekkdemos-avatars-triptych.jpg"
+            alt="Three visual archetypes representing distinct epistemic deliberation lenses in EKKDEMOS"
+            width="1344"
+            height="756"
+            loading="lazy"
+          >
+          <figcaption>
+            <strong>Epistemic Equalizer Personas</strong>
+            Distinct visual roles highlighting empirical checks and civic care lenses.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="research-roadmap">
+      <h2>Research &amp; Next-Generation Roadmap</h2>
+      <p class="lead">
+        To respect upcoming conference proceedings publication terms, the theoretical document below
+        publishes an open Extended Abstract rather than the full peer-reviewed paper until formal
+        proceedings release.
+      </p>
+      <div class="doc-links">
+        <a href="https://github.com/Dimimagine/ekkdemos-open-civic-core/blob/main/docs/THEORETICAL_FRAMEWORK.md" class="btn btn-secondary">Read Extended Theoretical Framework (Cumulus Athens 2026)</a>
+        <a href="https://github.com/Dimimagine/ekkdemos-open-civic-core/blob/main/docs/ARCHITECTURE_V3_ROADMAP.md" class="btn btn-secondary">Read Sovereign Dossier-to-Assembly v3 Roadmap</a>
+        <a href="demos/k17-corridor.html" class="btn btn-primary">Open Live 3D Corridor Prototype</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin: 0;">
+        EKKDEMOS Open Civic Core · MIT Licence · Dimitrios Chatzitheodosiou &amp; Deuskouros Pheonix (Thessaloniki, Greece)
+      </p>
+      <p style="margin: 0;">
+        Zenodo Record: <a href="https://doi.org/10.5281/zenodo.24889521">10.5281/zenodo.24889521</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const supportsNativeMediaLazy = Object.hasOwn(HTMLMediaElement.prototype, "loading");
+      if (supportsNativeMediaLazy || !("IntersectionObserver" in window)) {
+        return;
+      }
+
+      const lazyVideos = document.querySelectorAll('video[loading="lazy"]');
+      if (!lazyVideos.length) {
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) {
+              continue;
+            }
+            const video = entry.target;
+            const targetPreload = video.getAttribute("data-fallback-preload") || "metadata";
+            video.preload = targetPreload;
+            obs.unobserve(video);
+          }
+        },
+        { rootMargin: "200px 0px" }
+      );
+
+      for (const video of lazyVideos) {
+        observer.observe(video);
+      }
+    })();
+  </script>
+</body>
+</html>

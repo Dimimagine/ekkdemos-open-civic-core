@@ -1,0 +1,79 @@
+/* SpeakIt ("The Four-Lens Agora") stylesheet */
+.speakit-forum{
+ --sp-bg:#050608;
+ --sp-surface:#0b0d11;
+ --sp-card:#11151d;
+ --sp-card-hover:#161b26;
+ --sp-ink:#f3f0e8;
+ --sp-muted:#9a968c;
+ --sp-bronze:#d2bd8e;
+ --sp-cyan:#6ed3c0;
+ --sp-line:rgba(210,189,142,0.18);
+ --sp-line-subtle:rgba(243,240,232,0.09);
+ color:var(--sp-ink);
+ display:flex;
+ flex-direction:column;
+ gap:1rem;
+ background:radial-gradient(circle at top right,rgba(110,211,192,0.07),transparent 42%),var(--sp-surface);
+ border:1px solid var(--sp-line);
+ border-radius:14px;
+ padding:1.05rem;
+ box-sizing:border-box;
+ max-width:100%;
+ overflow-x:clip;
+}
+.speakit-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.65rem}
+.speakit-header-title{display:flex;flex-direction:column;gap:0.3rem}
+.speakit-eyebrow{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sp-bronze);font-weight:700}
+.speakit-forum h2{margin:0;color:var(--sp-ink);letter-spacing:-0.01em}
+.speakit-subtitle{margin:0;font-size:0.86rem;line-height:1.45;color:var(--sp-muted)}
+.speakit-alias-chip{display:inline-flex;align-items:center;gap:0.4rem;min-height:36px;padding:0.3rem 0.7rem;border-radius:999px;border:1px solid var(--sp-line);background:rgba(243,240,232,0.04);color:var(--sp-ink);font-size:0.82rem;cursor:pointer}
+.speakit-compass{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01)),var(--sp-card);border:1px solid var(--sp-line-subtle);border-radius:12px;padding:0.85rem 0.95rem}
+.speakit-compass-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;font-size:0.85rem;color:var(--sp-muted);margin-bottom:0.55rem}
+.speakit-compass-head strong{color:var(--sp-ink);font-size:0.9rem}
+.speakit-compass-bar{display:flex;gap:3px;height:10px;border-radius:999px;overflow:hidden;background:#1a202c;margin-bottom:0.65rem}
+.speakit-compass-segment{min-width:6px;border-radius:999px;transition:width 260ms cubic-bezier(0.22,1,0.36,1)}
+.speakit-compass-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.4rem}
+.speakit-legend-chip{display:flex;align-items:center;justify-content:space-between;gap:0.35rem;min-height:38px;padding:0.35rem 0.6rem;border-radius:9px;border:1px solid var(--sp-line-subtle);background:rgba(5,6,8,0.45);color:var(--sp-ink);font-size:0.78rem;text-align:left;cursor:pointer}
+.speakit-legend-chip[aria-pressed="true"],.speakit-legend-chip:hover{border-color:var(--lens-color,var(--sp-cyan));background:rgba(255,255,255,0.05)}
+.speakit-legend-label{display:inline-flex;align-items:center;gap:0.35rem;min-width:0}
+.speakit-legend-sub{display:block;font-size:0.7rem;color:var(--sp-muted)}
+.speakit-alias-bar,.speakit-filters,.speakit-reactions,.speakit-insight-actions{display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center}
+.speakit-alias-bar{background:var(--sp-card);border:1px solid var(--sp-line-subtle);border-radius:10px;padding:0.55rem 0.7rem}
+.speakit-alias-bar input{flex:1 1 150px;min-height:42px;padding:0.4rem 0.65rem;border-radius:8px;border:1px solid var(--sp-line);background:var(--sp-bg);color:var(--sp-ink);font-size:0.9rem}
+.speakit-composer{display:flex;flex-direction:column;gap:0.65rem;background:var(--sp-card);border:1px solid var(--sp-line);border-radius:12px;padding:0.85rem}
+.speakit-composer textarea{width:100%;min-height:82px;padding:0.65rem 0.8rem;border-radius:10px;border:1px solid var(--sp-line-subtle);background:var(--sp-bg);color:var(--sp-ink);font-family:inherit;font-size:0.95rem;line-height:1.45;resize:vertical;box-sizing:border-box}
+.speakit-lens-picker{display:flex;flex-wrap:wrap;gap:0.4rem}
+.speakit-lens-choice{display:inline-flex;align-items:center;gap:0.35rem;min-height:38px;padding:0.35rem 0.65rem;border-radius:999px;border:1px solid var(--sp-line-subtle);background:var(--sp-bg);color:var(--sp-muted);font-size:0.8rem;font-weight:600;cursor:pointer}
+.speakit-lens-choice[aria-pressed="true"]{color:var(--sp-ink);background:rgba(255,255,255,0.08);border-color:var(--lens-color,var(--sp-cyan));box-shadow:0 0 0 1px var(--lens-color,var(--sp-cyan)) inset}
+.speakit-composer-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.55rem}
+.speakit-lens-hint{margin:0;font-size:0.78rem;color:var(--sp-muted);flex:1 1 200px}
+.speakit-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;min-height:42px;padding:0.45rem 0.85rem;border-radius:999px;border:1px solid var(--sp-line-subtle);background:#171d28;color:var(--sp-ink);font-size:0.84rem;font-weight:600;cursor:pointer}
+.speakit-btn.primary{background:linear-gradient(135deg,#1d5243,#153b31);border-color:var(--sp-cyan);color:#f8faf8}
+.speakit-filters{justify-content:space-between;padding-top:0.2rem}
+.speakit-filter-group{display:flex;flex-wrap:wrap;gap:0.35rem}
+.speakit-filter-btn{display:inline-flex;align-items:center;gap:0.35rem;min-height:38px;padding:0.32rem 0.68rem;border-radius:999px;border:1px solid var(--sp-line-subtle);background:var(--sp-card);color:var(--sp-muted);font-size:0.8rem;font-weight:600;cursor:pointer}
+.speakit-filter-btn[aria-pressed="true"]{color:var(--sp-ink);background:#1a2230;border-color:var(--lens-color,var(--sp-cyan));box-shadow:0 0 0 1px var(--lens-color,var(--sp-cyan)) inset}
+.speakit-posts{display:flex;flex-direction:column;gap:0.75rem}
+.speakit-posts[data-layout="zones"]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0.8rem}
+.speakit-post-card{background:linear-gradient(180deg,rgba(255,255,255,0.025),rgba(255,255,255,0.005)),var(--sp-card);border:1px solid var(--sp-line-subtle);border-left:3px solid var(--lens-color,var(--sp-cyan));border-radius:12px;padding:0.9rem;display:flex;flex-direction:column;gap:0.65rem}
+.speakit-post-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.5rem}
+.speakit-author-wrap{display:flex;align-items:center;gap:0.55rem;min-width:0}
+.speakit-avatar{width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:var(--sp-ink);background:rgba(255,255,255,0.06);border:1.5px solid var(--lens-color,var(--sp-cyan));flex:0 0 auto}
+.speakit-author-meta{display:flex;flex-direction:column;min-width:0}
+.speakit-post-author{font-weight:700;font-size:0.9rem;color:var(--sp-ink);overflow-wrap:anywhere}
+.speakit-post-time{font-size:0.74rem;color:var(--sp-muted)}
+.speakit-badges{display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center}
+.speakit-lens-pill{display:inline-flex;align-items:center;gap:0.32rem;padding:0.22rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:700;color:#07090d;background:var(--lens-color,var(--sp-cyan))}
+.speakit-badge-minority{display:inline-flex;align-items:center;gap:0.25rem;padding:0.2rem 0.55rem;border-radius:999px;background:rgba(210,189,142,0.14);color:#f4ddb0;border:1px solid rgba(210,189,142,0.45);font-size:0.73rem;font-weight:600}
+.speakit-badge-flagged{display:inline-flex;align-items:center;gap:0.25rem;padding:0.2rem 0.55rem;border-radius:999px;background:rgba(255,90,95,0.16);color:#ffc2c4;border:1px solid rgba(255,90,95,0.48);font-size:0.73rem;font-weight:600}
+.speakit-post-text{margin:0;white-space:pre-wrap;word-break:break-word;font-size:0.96rem;line-height:1.52;color:var(--sp-ink)}
+.speakit-card-actions{display:flex;flex-direction:column;gap:0.45rem;padding-top:0.25rem;border-top:1px solid var(--sp-line-subtle)}
+.speakit-react-btn{display:inline-flex;align-items:center;gap:0.32rem;min-height:36px;padding:0.28rem 0.58rem;border-radius:999px;border:1px solid var(--sp-line-subtle);background:rgba(5,6,8,0.55);color:var(--sp-muted);font-size:0.78rem;cursor:pointer}
+.speakit-react-btn[aria-pressed="true"]{color:var(--sp-ink);border-color:var(--lens-color,var(--sp-cyan));background:rgba(255,255,255,0.08);box-shadow:0 0 0 1px var(--lens-color,var(--sp-cyan)) inset}
+.speakit-utility-row{display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center}
+.speakit-action-link{display:inline-flex;align-items:center;gap:0.35rem;min-height:36px;padding:0.28rem 0.65rem;border-radius:999px;border:1px solid var(--sp-line-subtle);background:transparent;color:var(--sp-bronze);font-size:0.8rem;font-weight:600;cursor:pointer}
+.speakit-insight-box{background:rgba(110,211,192,0.06);border:1px solid rgba(110,211,192,0.28);border-radius:10px;padding:0.6rem 0.8rem;font-size:0.86rem;line-height:1.48;color:#e4ecea}
+.speakit-replies{margin-top:0.25rem;padding-left:0.85rem;border-left:2px solid var(--sp-line);display:flex;flex-direction:column;gap:0.55rem}
+.speakit-notice{margin:0;padding:0.55rem 0.8rem;border-radius:10px;background:rgba(210,189,142,0.12);border:1px solid rgba(210,189,142,0.35);color:#f4ddb0;font-size:0.85rem}
+.speakit-error{margin:0;padding:0.55rem 0.8rem;border-radius:10px;background:rgba(255,90,95,0.14);border:1px solid rgba(255,90,95,0.4);color:#ffd2d4;font-size:0.85rem}
