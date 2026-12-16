@@ -2,7 +2,7 @@
 
 **Sovereign, scenario-agnostic open-source infrastructure for civic deliberation, epistemic equalisation, and verifiable visual evidence.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-d2bd8e.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-d2bd8e.svg)](LICENSE)
 [![Node.js >= 22.13](https://img.shields.io/badge/Node.js-%3E%3D22.13-6ed3c0.svg)](package.json)
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-4ade80.svg)](https://dimimagine.github.io/ekkdemos-open-civic-core/)
 
@@ -96,5 +96,5 @@ Interactive 3D demos (`docs/demos/k17-corridor.html`) are self-contained WebGL 2
 
 ## Provenance, Licensing & Institutional Boundaries
 
-* **Open-Source Core (`MIT License`):** All code, documentation, and parametric demo assets in this repository are authored by **Dimitrios Chatzitheodosiou** and released under the MIT License as foundational open civic infrastructure.
+* **Open-Source Core (`Apache-2.0`):** All code, documentation, and parametric demo assets in this repository are authored by **Dimitrios Chatzitheodosiou** and released under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`) as foundational open civic infrastructure.
 * **Relationship to 2026 Cultural Production:** The 2026 theatrical staging *EKKDEMOS.AI: The Citizens Assembly in the Age of AI* was produced in Thessaloniki by the non-profit cultural association **Deuskouros Pheonix** with support from the Greek Ministry of Culture (*Digital Culture 2026*) and scientific/ethical approval from the Aristotle University of Thessaloniki. Specific 2026 dramatic scripts, cast recordings, and private production secrets are intentionally kept out of this public repository.

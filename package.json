@@ -2,7 +2,7 @@
   "name": "ekkdemos-open-civic-core",
   "version": "0.1.0",
   "description": "Sovereign open-source infrastructure for civic deliberation: non-censoring deliberation guard, multi-lens SpeakIt agora, and epistemic equaliser.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=22.13"
